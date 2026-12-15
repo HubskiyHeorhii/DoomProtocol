@@ -1,0 +1,11 @@
+C:\Users\Asus\DoomProtocol\DoomProtocol.Domain\bin\Debug\net9.0\DoomProtocol.Domain.deps.json
+C:\Users\Asus\DoomProtocol\DoomProtocol.Domain\bin\Debug\net9.0\DoomProtocol.Domain.dll
+C:\Users\Asus\DoomProtocol\DoomProtocol.Domain\bin\Debug\net9.0\DoomProtocol.Domain.pdb
+C:\Users\Asus\DoomProtocol\DoomProtocol.Domain\obj\Debug\net9.0\DoomProtocol.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Asus\DoomProtocol\DoomProtocol.Domain\obj\Debug\net9.0\DoomProtocol.Domain.AssemblyInfoInputs.cache
+C:\Users\Asus\DoomProtocol\DoomProtocol.Domain\obj\Debug\net9.0\DoomProtocol.Domain.AssemblyInfo.cs
+C:\Users\Asus\DoomProtocol\DoomProtocol.Domain\obj\Debug\net9.0\DoomProtocol.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Asus\DoomProtocol\DoomProtocol.Domain\obj\Debug\net9.0\DoomProtocol.Domain.dll
+C:\Users\Asus\DoomProtocol\DoomProtocol.Domain\obj\Debug\net9.0\refint\DoomProtocol.Domain.dll
+C:\Users\Asus\DoomProtocol\DoomProtocol.Domain\obj\Debug\net9.0\DoomProtocol.Domain.pdb
+C:\Users\Asus\DoomProtocol\DoomProtocol.Domain\obj\Debug\net9.0\ref\DoomProtocol.Domain.dll

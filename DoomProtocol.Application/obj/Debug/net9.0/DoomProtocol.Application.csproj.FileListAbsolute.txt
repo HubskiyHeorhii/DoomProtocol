@@ -1,0 +1,15 @@
+C:\Users\Asus\DoomProtocol\DoomProtocol.Application\bin\Debug\net9.0\DoomProtocol.Application.deps.json
+C:\Users\Asus\DoomProtocol\DoomProtocol.Application\bin\Debug\net9.0\DoomProtocol.Application.dll
+C:\Users\Asus\DoomProtocol\DoomProtocol.Application\bin\Debug\net9.0\DoomProtocol.Application.pdb
+C:\Users\Asus\DoomProtocol\DoomProtocol.Application\bin\Debug\net9.0\DoomProtocol.Domain.dll
+C:\Users\Asus\DoomProtocol\DoomProtocol.Application\bin\Debug\net9.0\DoomProtocol.Domain.pdb
+C:\Users\Asus\DoomProtocol\DoomProtocol.Application\obj\Debug\net9.0\DoomProtocol.Application.csproj.AssemblyReference.cache
+C:\Users\Asus\DoomProtocol\DoomProtocol.Application\obj\Debug\net9.0\DoomProtocol.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Asus\DoomProtocol\DoomProtocol.Application\obj\Debug\net9.0\DoomProtocol.Application.AssemblyInfoInputs.cache
+C:\Users\Asus\DoomProtocol\DoomProtocol.Application\obj\Debug\net9.0\DoomProtocol.Application.AssemblyInfo.cs
+C:\Users\Asus\DoomProtocol\DoomProtocol.Application\obj\Debug\net9.0\DoomProtocol.Application.csproj.CoreCompileInputs.cache
+C:\Users\Asus\DoomProtocol\DoomProtocol.Application\obj\Debug\net9.0\DoomProt.55784F7F.Up2Date
+C:\Users\Asus\DoomProtocol\DoomProtocol.Application\obj\Debug\net9.0\DoomProtocol.Application.dll
+C:\Users\Asus\DoomProtocol\DoomProtocol.Application\obj\Debug\net9.0\refint\DoomProtocol.Application.dll
+C:\Users\Asus\DoomProtocol\DoomProtocol.Application\obj\Debug\net9.0\DoomProtocol.Application.pdb
+C:\Users\Asus\DoomProtocol\DoomProtocol.Application\obj\Debug\net9.0\ref\DoomProtocol.Application.dll

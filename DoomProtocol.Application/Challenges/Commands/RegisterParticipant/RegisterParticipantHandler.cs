@@ -1,0 +1,53 @@
+﻿using DoomProtocol.Application.Abstractions.Repositories;
+using DoomProtocol.Application.Common.Events;
+using DoomProtocol.Application.Common.Time;
+using DoomProtocol.Domain.Players;
+
+namespace DoomProtocol.Application.Challenges.Commands.RegisterParticipant;
+
+public class RegisterParticipantHandler
+{
+    private readonly IPlayerRepository _playerRepository;
+    private readonly IChallengeRepository _challengeRepository;
+    private readonly IDomainEventDispatcher _eventDispatcher;
+    private readonly IUtcClock _clock;
+
+    public RegisterParticipantHandler(
+        IPlayerRepository playerRepository,
+        IChallengeRepository challengeRepository,
+        IDomainEventDispatcher eventDispatcher,
+        IUtcClock clock)
+    {
+        _playerRepository = playerRepository;
+        _challengeRepository = challengeRepository;
+        _eventDispatcher = eventDispatcher;
+        _clock = clock;
+    }
+
+    public async Task Handle(RegisterParticipantCommand command)
+    {
+        var player = await _playerRepository.GetByIdAsync(
+            command.PlayerId);
+
+        if (player == null)
+            throw new InvalidOperationException("Player not found.");
+
+        if (player.Status != PlayerStatus.Active)
+            throw new InvalidOperationException(
+                "Only active players can participate.");
+
+        var challenge = await _challengeRepository.GetByIdAsync(
+            command.ChallengeId);
+
+        if (challenge == null)
+            throw new InvalidOperationException("Challenge not found.");
+
+        challenge.RegisterPlayer(player.Id, _clock.UtcNow);
+
+        await _challengeRepository.UpdateAsync(challenge);
+
+        await _eventDispatcher.DispatchAsync(challenge.DomainEvents);
+
+        challenge.ClearDomainEvents();
+    }
+}

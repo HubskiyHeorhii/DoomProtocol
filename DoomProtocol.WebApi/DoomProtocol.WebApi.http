@@ -1,0 +1,6 @@
+@DoomProtocol.WebApi_HostAddress = http://localhost:5063
+
+GET {{DoomProtocol.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

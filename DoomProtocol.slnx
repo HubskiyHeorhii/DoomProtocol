@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="DoomProtocol.Application/DoomProtocol.Application.csproj" />
+  <Project Path="DoomProtocol.Domain/DoomProtocol.Domain.csproj" />
+  <Project Path="DoomProtocol.Infrastructure/DoomProtocol.Infrastructure.csproj" />
+  <Project Path="DoomProtocol.WebApi/DoomProtocol.WebApi.csproj" />
+</Solution>
