@@ -1,4 +1,5 @@
-using DoomProtocol.Application.Abstractions.Repositories;
+﻿using DoomProtocol.Application.Abstractions.Repositories;
+using DoomProtocol.Application.Abstractions.Persistence;
 using DoomProtocol.Infrastructure.Persistence;
 using DoomProtocol.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -22,6 +23,7 @@ public static class DependencyInjection
             options.UseNpgsql(connectionString));
 
         services.AddScoped<IPlayerRepository, PlayerRepository>();
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<IChallengeRepository, ChallengeRepository>();
 
         return services;

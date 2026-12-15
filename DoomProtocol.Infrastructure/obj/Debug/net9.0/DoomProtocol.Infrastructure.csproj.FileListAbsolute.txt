@@ -17,3 +17,4 @@ C:\Users\Asus\DoomProtocol\DoomProtocol.Infrastructure\obj\Debug\net9.0\DoomProt
 C:\Users\Asus\DoomProtocol\DoomProtocol.Infrastructure\obj\Debug\net9.0\ref\DoomProtocol.Infrastructure.dll
 C:\Users\Asus\DoomProtocol\DoomProtocol.Infrastructure\bin\Debug\net9.0\DoomProtocol.Infrastructure.runtimeconfig.json
 C:\Users\Asus\DoomProtocol\DoomProtocol.Infrastructure\obj\Debug\net9.0\DoomProtocol.Infrastructure.genruntimeconfig.cache
+C:\Users\Asus\DoomProtocol\DoomProtocol.Infrastructure\obj\Debug\net9.0\DoomProtocol.Infrastructure.sourcelink.json

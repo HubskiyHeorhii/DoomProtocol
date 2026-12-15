@@ -1,6 +1,8 @@
 ﻿using DoomProtocol.Application.Abstractions.Repositories;
+using DoomProtocol.Application.Abstractions.Persistence;
 using DoomProtocol.Application.Common.Events;
 using DoomProtocol.Application.Players.DTOs;
+using DoomProtocol.Application.Players.Mapping;
 using DoomProtocol.Domain.Players;
 
 namespace DoomProtocol.Application.Players.Commands.RegisterPlayer;
@@ -8,13 +10,16 @@ namespace DoomProtocol.Application.Players.Commands.RegisterPlayer;
 public class RegisterPlayerHandler
 {
     private readonly IPlayerRepository _playerRepository;
+    private readonly IUnitOfWork _unitOfWork;
     private readonly IDomainEventDispatcher _eventDispatcher;
 
     public RegisterPlayerHandler(
         IPlayerRepository playerRepository,
+        IUnitOfWork unitOfWork,
         IDomainEventDispatcher eventDispatcher)
     {
         _playerRepository = playerRepository;
+        _unitOfWork = unitOfWork;
         _eventDispatcher = eventDispatcher;
     }
 
@@ -31,17 +36,11 @@ public class RegisterPlayerHandler
         var player = Player.Register(nickname);
 
         await _playerRepository.AddAsync(player);
+        await _unitOfWork.SaveChangesAsync();
 
         await _eventDispatcher.DispatchAsync(player.DomainEvents);
-
         player.ClearDomainEvents();
 
-        return new PlayerDto
-        {
-            Id = player.Id,
-            Nickname = player.Nickname.Value,
-            Status = player.Status,
-            CreatedAt = player.CreatedAt
-        };
+        return PlayerMapper.ToDto(player);
     }
 }

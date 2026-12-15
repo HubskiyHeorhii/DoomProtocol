@@ -1,5 +1,7 @@
-using DoomProtocol.Application.Abstractions.Repositories;
+﻿using DoomProtocol.Application.Abstractions.Repositories;
+using DoomProtocol.Application.Abstractions.Persistence;
 using DoomProtocol.Application.Challenges.DTOs;
+using DoomProtocol.Application.Challenges.Mapping;
 using DoomProtocol.Domain.Challenges;
 
 namespace DoomProtocol.Application.Challenges.Commands.CreateChallenge;
@@ -7,11 +9,14 @@ namespace DoomProtocol.Application.Challenges.Commands.CreateChallenge;
 public class CreateChallengeHandler
 {
     private readonly IChallengeRepository _challengeRepository;
+    private readonly IUnitOfWork _unitOfWork;
 
     public CreateChallengeHandler(
-        IChallengeRepository challengeRepository)
+        IChallengeRepository challengeRepository,
+        IUnitOfWork unitOfWork)
     {
         _challengeRepository = challengeRepository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<ChallengeDto> Handle(
@@ -25,16 +30,8 @@ public class CreateChallengeHandler
             command.EndsAt);
 
         await _challengeRepository.AddAsync(challenge);
+        await _unitOfWork.SaveChangesAsync();
 
-        return new ChallengeDto
-        {
-            Id = challenge.Id,
-            Title = challenge.Title,
-            Description = challenge.Description,
-            Status = challenge.Status,
-            StartsAt = challenge.StartsAt,
-            EndsAt = challenge.EndsAt,
-            ParticipantsCount = challenge.Participants.Count
-        };
+        return ChallengeMapper.ToDto(challenge);
     }
 }

@@ -13,3 +13,4 @@ C:\Users\Asus\DoomProtocol\DoomProtocol.Application\obj\Debug\net9.0\DoomProtoco
 C:\Users\Asus\DoomProtocol\DoomProtocol.Application\obj\Debug\net9.0\refint\DoomProtocol.Application.dll
 C:\Users\Asus\DoomProtocol\DoomProtocol.Application\obj\Debug\net9.0\DoomProtocol.Application.pdb
 C:\Users\Asus\DoomProtocol\DoomProtocol.Application\obj\Debug\net9.0\ref\DoomProtocol.Application.dll
+C:\Users\Asus\DoomProtocol\DoomProtocol.Application\obj\Debug\net9.0\DoomProtocol.Application.sourcelink.json

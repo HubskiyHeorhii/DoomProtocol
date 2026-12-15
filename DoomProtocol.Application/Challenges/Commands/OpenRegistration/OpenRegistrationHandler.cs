@@ -1,15 +1,23 @@
-using DoomProtocol.Application.Abstractions.Repositories;
+﻿using DoomProtocol.Application.Abstractions.Repositories;
+using DoomProtocol.Application.Abstractions.Persistence;
+using DoomProtocol.Application.Common.Time;
 
 namespace DoomProtocol.Application.Challenges.Commands.OpenRegistration;
 
 public class OpenRegistrationHandler
 {
     private readonly IChallengeRepository _challengeRepository;
+    private readonly IUnitOfWork _unitOfWork;
+    private readonly IUtcClock _clock;
 
     public OpenRegistrationHandler(
-        IChallengeRepository challengeRepository)
+        IChallengeRepository challengeRepository,
+        IUnitOfWork unitOfWork,
+        IUtcClock clock)
     {
         _challengeRepository = challengeRepository;
+        _unitOfWork = unitOfWork;
+        _clock = clock;
     }
 
     public async Task Handle(OpenRegistrationCommand command)
@@ -21,8 +29,9 @@ public class OpenRegistrationHandler
             throw new InvalidOperationException(
                 "Challenge not found.");
 
-        challenge.OpenRegistration(DateTime.UtcNow);
+        challenge.OpenRegistration(_clock.UtcNow);
 
         await _challengeRepository.UpdateAsync(challenge);
+        await _unitOfWork.SaveChangesAsync();
     }
 }

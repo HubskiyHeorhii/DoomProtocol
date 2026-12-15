@@ -1,4 +1,5 @@
 ﻿using DoomProtocol.Application.Abstractions.Repositories;
+using DoomProtocol.Application.Abstractions.Persistence;
 using DoomProtocol.Application.Common.Events;
 using DoomProtocol.Application.Common.Time;
 using DoomProtocol.Domain.Players;
@@ -9,17 +10,20 @@ public class RegisterParticipantHandler
 {
     private readonly IPlayerRepository _playerRepository;
     private readonly IChallengeRepository _challengeRepository;
+    private readonly IUnitOfWork _unitOfWork;
     private readonly IDomainEventDispatcher _eventDispatcher;
     private readonly IUtcClock _clock;
 
     public RegisterParticipantHandler(
         IPlayerRepository playerRepository,
         IChallengeRepository challengeRepository,
+        IUnitOfWork unitOfWork,
         IDomainEventDispatcher eventDispatcher,
         IUtcClock clock)
     {
         _playerRepository = playerRepository;
         _challengeRepository = challengeRepository;
+        _unitOfWork = unitOfWork;
         _eventDispatcher = eventDispatcher;
         _clock = clock;
     }
@@ -45,9 +49,9 @@ public class RegisterParticipantHandler
         challenge.RegisterPlayer(player.Id, _clock.UtcNow);
 
         await _challengeRepository.UpdateAsync(challenge);
+        await _unitOfWork.SaveChangesAsync();
 
         await _eventDispatcher.DispatchAsync(challenge.DomainEvents);
-
         challenge.ClearDomainEvents();
     }
 }
