@@ -1,6 +1,7 @@
-using DoomProtocol.Application.Challenges.Commands.CreateChallenge;
+﻿using DoomProtocol.Application.Challenges.Commands.CreateChallenge;
 using DoomProtocol.Application.Challenges.Commands.RegisterParticipant;
 using DoomProtocol.Application.Challenges.Commands.OpenRegistration;
+using DoomProtocol.Application.Challenges.Queries;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DoomProtocol.WebApi.Controllers;
@@ -12,15 +13,29 @@ public class ChallengesController : ControllerBase
     private readonly CreateChallengeHandler _createChallengeHandler;
     private readonly RegisterParticipantHandler _registerParticipantHandler;
     private readonly OpenRegistrationHandler _openRegistrationHandler;
+    private readonly GetChallengeByIdQueryHandler _getChallengeByIdHandler;
 
     public ChallengesController(
         CreateChallengeHandler createChallengeHandler,
         RegisterParticipantHandler registerParticipantHandler,
-        OpenRegistrationHandler openRegistrationHandler)
+        OpenRegistrationHandler openRegistrationHandler,
+        GetChallengeByIdQueryHandler getChallengeByIdHandler)
     {
         _createChallengeHandler = createChallengeHandler;
         _registerParticipantHandler = registerParticipantHandler;
         _openRegistrationHandler = openRegistrationHandler;
+        _getChallengeByIdHandler = getChallengeByIdHandler;
+    }
+
+    [HttpGet("{id:guid}")]
+    public async Task<IActionResult> GetById(Guid id)
+    {
+        var challenge = await _getChallengeByIdHandler.Handle(id);
+
+        if (challenge is null)
+            return NotFound();
+
+        return Ok(challenge);
     }
 
     [HttpPost]

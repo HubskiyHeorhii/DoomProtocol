@@ -23,19 +23,19 @@ public class PlayerRepository : IPlayerRepository
     public async Task AddAsync(Player player)
     {
         await _context.Players.AddAsync(player);
+        await _context.SaveChangesAsync();
     }
 
-    public Task UpdateAsync(Player player)
+    public async Task UpdateAsync(Player player)
     {
         _context.Players.Update(player);
-        return Task.CompletedTask;
+        await _context.SaveChangesAsync();
     }
-
     public async Task<bool> ExistsByNicknameAsync(string nickname)
     {
-        var playerNickname = PlayerNickname.Create(nickname);
+    var playerNickname = PlayerNickname.Create(nickname);
 
-        return await _context.Players
-            .AnyAsync(p => p.Nickname == playerNickname);
+    return await _context.Players
+        .AnyAsync(p => p.Nickname == playerNickname);
     }
 }

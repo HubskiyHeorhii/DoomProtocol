@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DoomProtocol.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fb31d2cb50c897503152a62dae02f866f97909cc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7933fc83ac928361b915a557d6ebc189b3f26509")]
 [assembly: System.Reflection.AssemblyProductAttribute("DoomProtocol.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DoomProtocol.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
